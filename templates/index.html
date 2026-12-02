@@ -1,0 +1,42 @@
+
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Employee Management</h2>
+
+<form method="POST">
+    <input name="name" placeholder="Name" required>
+    <input name="department" placeholder="Department" required>
+    <input name="salary" type="number" placeholder="Salary" required>
+    <button>Add Employee</button>
+</form>
+
+<h3>Search Employee</h3>
+<form method="GET">
+    <input name="search" placeholder="Search by name or ID">
+    <button>Search</button>
+</form>
+
+<h3>Employee Records</h3>
+
+{% for row in data %}
+    <p>
+        ID: {{ row[0] }} |
+        {{ row[1] }} |
+        {{ row[2] }} |
+        {{ row[3] }}
+    </p>
+
+    <form action="/update/{{ row[0] }}" method="POST">
+        <input name="name" placeholder="New name" required>
+        <input name="department" placeholder="New department" required>
+        <input name="salary" type="number" placeholder="New salary" required>
+        <button>Update</button>
+    </form>
+
+    <a href="/delete/{{ row[0] }}">Delete</a>
+{% endfor %}
+
+</body>
+</html>
